@@ -1,0 +1,112 @@
+{
+  "name": "byom-assist",
+  "displayName": "BYOM Assist",
+  "publisher": "nima000006",
+  "version": "0.1.0",
+  "description": "Inline code suggestions using your own OpenAI-compatible endpoint.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes @vscode/vsce@4.1.1 package --no-dependencies"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "byom.setup",
+        "title": "BYOM: Configure provider"
+      },
+      {
+        "command": "byom.probe",
+        "title": "BYOM: Test API connection"
+      },
+      {
+        "command": "byom.clearKey",
+        "title": "BYOM: Delete API key"
+      },
+      {
+        "command": "byom.toggle",
+        "title": "BYOM: Toggle inline suggestions"
+      }
+    ],
+    "configuration": {
+      "title": "BYOM Assist",
+      "properties": {
+        "byom.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Send a bounded excerpt of the active file to your configured provider when requesting inline suggestions."
+        },
+        "byom.baseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Provider API base URL (include /v1 if required). HTTPS or loopback HTTP only."
+        },
+        "byom.model": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Exact model ID from your provider."
+        },
+        "byom.protocol": {
+          "type": "string",
+          "enum": [
+            "chat",
+            "chat-modern",
+            "fim"
+          ],
+          "default": "chat",
+          "scope": "application",
+          "description": "Chat completions (classic or modern token parameter) or FIM with suffix."
+        },
+        "byom.delayMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 2000,
+          "default": 350,
+          "scope": "application"
+        },
+        "byom.timeoutMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 30000,
+          "default": 6500,
+          "scope": "application"
+        },
+        "byom.maxTokens": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 512,
+          "default": 128,
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nima000006/code-byom.git",
+    "directory": "extensions/byom-assist"
+  }
+}

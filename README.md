@@ -1,3 +1,40 @@
+# Code BYOM
+
+An independent fork of Microsoft’s MIT-licensed **Code - OSS** with a built-in inline completion provider for your own model. It uses the editor's existing extension, debug and language APIs; it is not based on Cursor or affiliated with Microsoft.
+
+## Try it on Windows tonight
+
+**[Download the v0.1.0 VSIX from master](https://github.com/nima000006/code-byom/raw/refs/heads/master/artifacts/nima000006.byom-assist-0.1.0.vsix)**. In desktop VS Code or Code - OSS, use **Extensions → … → Install from VSIX…**. This path gives you the same BYOM extension without rebuilding the entire editor.
+
+1. Open a trusted folder and run **BYOM: Configure provider**.
+2. Enter your compatible API base URL, exact model ID and protocol. Enter the key in the masked prompt, not in this repo or a terminal command.
+3. Run **BYOM: Test API connection**. It sends a synthetic request, not your workspace.
+4. Type in a saved JS/TS file, pause and use **Tab** to accept the ghost-text suggestion. Ensure inline suggestions are enabled.
+
+[Full extension guide](extensions/byom-assist/README.md) includes provider examples, an offline loopback demo (no model, API key, or fees), privacy controls and common error messages.
+
+## Build the actual fork from source
+
+The branded fork is separate from the downloadable extension. No signed Windows installer is provided. Use a short path on Windows, the Node version from [.nvmrc](.nvmrc), the pnpm version pinned in [package.json](package.json), Python and the MSVC C++ build tools described in the [upstream Windows prerequisites](https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites).
+
+```powershell
+git clone --branch master --depth 1 https://github.com/nima000006/code-byom.git C:\src\code-byom
+cd C:\src\code-byom
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run compile
+.\scripts\code.bat --user-data-dir "$env:TEMP\code-byom-dev-user" --extensions-dir "$env:TEMP\code-byom-dev-ext"
+```
+
+The regular Code - OSS desktop build picks up `extensions/byom-assist` as a bundled local extension. For a portable x64 build, with the same prerequisites, run `pnpm run gulp vscode-win32-x64` and check the output directory adjacent to the source checkout. Keep its profile separate from an existing Code - OSS installation. These source-build directions have not been executed on Windows for this release.
+
+## Verification and limits
+
+Run `node --test extensions/byom-assist/test/*.test.js` from the root (or `npm test` from the extension directory on Windows). Tests exercise the editor adapter with a mocked VS Code host and a real local HTTP provider, including correct endpoint, authorization, model ID, insertion range, cancellation and credential binding. No live provider key or Windows desktop was used to verify this release. The v0.1.0 engine does not inspect the whole repo and does not predict changes elsewhere in a file.
+
+---
+
+## Upstream README
 # Visual Studio Code - Open Source ("Code - OSS")
 [![Feature Requests](https://img.shields.io/github/issues/microsoft/vscode/feature-request.svg)](https://github.com/microsoft/vscode/issues?q=is%3Aopen+is%3Aissue+label%3Afeature-request+sort%3Areactions-%2B1-desc)
 [![Bugs](https://img.shields.io/github/issues/microsoft/vscode/bug.svg)](https://github.com/microsoft/vscode/issues?utf8=✓&q=is%3Aissue+is%3Aopen+label%3Abug)
